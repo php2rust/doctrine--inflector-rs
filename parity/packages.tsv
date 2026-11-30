@@ -1,0 +1,6 @@
+# Upstream packages: the Doctrine ORM releases symfony/demo f42980c installs
+# (its composer.lock). doctrine/dbal is php2rust-doctrine-dbal's (a git
+# dependency); it is not fetched here.
+# Checked out at upstream/<package> by scripts/fetch-upstream.sh.
+# package	version	reference	repository
+doctrine/inflector	2.1.0	6d6c96277ea252fc1304627204c3d5e6e15faa3b	https://github.com/doctrine/inflector.git
