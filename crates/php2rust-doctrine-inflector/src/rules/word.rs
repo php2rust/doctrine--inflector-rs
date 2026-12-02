@@ -15,7 +15,7 @@ impl Word {
     }
 
     /// The word.
-    pub fn get_word(&self) -> &PhpString {
+    pub const fn get_word(&self) -> &PhpString {
         &self.word
     }
 }

@@ -32,8 +32,8 @@ impl Substitutions {
 
     /// `getFlippedSubstitutions()`: the same substitutions, from `to` to `from`.
     #[must_use]
-    pub fn get_flipped_substitutions(&self) -> Substitutions {
-        Substitutions::new(self.substitutions.iter().map(|(_, substitution)| {
+    pub fn get_flipped_substitutions(&self) -> Self {
+        Self::new(self.substitutions.iter().map(|(_, substitution)| {
             Substitution::new(
                 substitution.get_to().clone(),
                 substitution.get_from().clone(),
