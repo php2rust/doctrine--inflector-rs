@@ -5,7 +5,7 @@ use php_value::PhpString;
 
 /// A compiled pattern: `None` for one PHP rejects (`preg_match()` warns
 /// and returns `false`).
-pub(crate) fn compile(regex: &[u8]) -> Result<Option<Pcre>, PcreError> {
+pub fn compile(regex: &[u8]) -> Result<Option<Pcre>, PcreError> {
     match Pcre::new(regex) {
         Ok(pcre) => Ok(Some(pcre)),
         Err(PcreError::Compile(_)) => Ok(None),
