@@ -23,12 +23,12 @@ impl Transformation {
     }
 
     /// The pattern a word must match.
-    pub fn get_pattern(&self) -> &Pattern {
+    pub const fn get_pattern(&self) -> &Pattern {
         &self.pattern
     }
 
     /// The replacement for the match (`preg_replace()`'s).
-    pub fn get_replacement(&self) -> &PhpString {
+    pub const fn get_replacement(&self) -> &PhpString {
         &self.replacement
     }
 }

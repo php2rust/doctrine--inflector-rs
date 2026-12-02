@@ -50,7 +50,7 @@ impl WordMatcher for Patterns {
 
 impl Patterns {
     /// The combined regex.
-    pub fn regex(&self) -> &PhpString {
+    pub const fn regex(&self) -> &PhpString {
         &self.regex
     }
 }

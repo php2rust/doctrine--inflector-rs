@@ -49,12 +49,12 @@ impl Pattern {
     }
 
     /// The pattern as given.
-    pub fn get_pattern(&self) -> &PhpString {
+    pub const fn get_pattern(&self) -> &PhpString {
         &self.pattern
     }
 
     /// The regex made of the pattern.
-    pub fn get_regex(&self) -> &PhpString {
+    pub const fn get_regex(&self) -> &PhpString {
         &self.regex
     }
 
@@ -65,7 +65,7 @@ impl Pattern {
             .is_some_and(|regex| regex.is_match(word) == Ok(true))
     }
 
-    pub(crate) fn compiled(&self) -> Option<&Pcre> {
+    pub(crate) const fn compiled(&self) -> Option<&Pcre> {
         self.compiled.as_ref()
     }
 }
