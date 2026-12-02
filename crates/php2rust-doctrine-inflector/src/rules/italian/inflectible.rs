@@ -8,6 +8,7 @@ use crate::rules::{Pattern, Substitution, Transformation, Word};
 pub struct Inflectible;
 
 impl Inflectible {
+    /// `Inflectible::getSingular()`: the transformations from plural to singular.
     pub fn get_singular() -> Result<Vec<Transformation>, PcreError> {
         Ok(vec![
             // Reverse of -sce → -scia (fasce → fascia)
@@ -55,6 +56,7 @@ impl Inflectible {
         ])
     }
 
+    /// `Inflectible::getPlural()`: the transformations from singular to plural.
     pub fn get_plural() -> Result<Vec<Transformation>, PcreError> {
         Ok(vec![
             // Words ending in -scia without stress on 'i' become -sce (e.g. fascia → fasce)
@@ -94,6 +96,7 @@ impl Inflectible {
         ])
     }
 
+    /// `Inflectible::getIrregular()`: the irregular singular-to-plural words.
     #[allow(clippy::too_many_lines, reason = "upstream's word list")]
     pub fn get_irregular() -> Vec<Substitution> {
         // Irregular substitutions (singular => plural)

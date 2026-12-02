@@ -3,6 +3,11 @@
 //!
 //! Upstream: doctrine/inflector tests/RulesetInflectorTest.php
 
+#![expect(
+    clippy::disallowed_types,
+    reason = "the test and the code under test share the doubles, as PHPUnit shares the mocks"
+)]
+
 use std::sync::Arc;
 
 use php_value::PhpString;
@@ -57,7 +62,7 @@ fn testInflectIrregularUsesFirstMatch() {
 
     assert_eq!(PhpString::from("first"), inflector.inflect(b"in"));
     assert_eq!(vec!["in"], first_irregular.calls());
-    assert_eq!(second_irregular.calls(), [] as [std::string::String; 0]);
+    assert_eq!(second_irregular.calls(), [] as [String; 0]);
 }
 
 #[test]
@@ -97,7 +102,7 @@ fn testInflectUninflectedSkipsOnFirstMatch() {
 
     assert_eq!(PhpString::from("in"), inflector.inflect(b"in"));
     assert_eq!(vec!["in"], first_uninflected.calls());
-    assert_eq!(second_uninflected.calls(), [] as [std::string::String; 0]);
+    assert_eq!(second_uninflected.calls(), [] as [String; 0]);
 }
 
 #[test]
@@ -149,7 +154,7 @@ fn testInflectRegularUsesFirstMatch() {
 
     assert_eq!(PhpString::from("first"), inflector.inflect(b"in"));
     assert_eq!(vec!["in"], first_regular.calls());
-    assert_eq!(second_regular.calls(), [] as [std::string::String; 0]);
+    assert_eq!(second_regular.calls(), [] as [String; 0]);
 }
 
 #[test]

@@ -15,6 +15,7 @@ pub struct Substitutions {
 }
 
 impl Substitutions {
+    /// `new Substitutions(...$substitutions)`.
     pub fn new(substitutions: impl IntoIterator<Item = Substitution>) -> Self {
         let mut keyed: Vec<(PhpString, Substitution)> = Vec::new();
         for substitution in substitutions {
@@ -29,6 +30,7 @@ impl Substitutions {
         }
     }
 
+    /// `getFlippedSubstitutions()`: the same substitutions, from `to` to `from`.
     #[must_use]
     pub fn get_flipped_substitutions(&self) -> Substitutions {
         Substitutions::new(self.substitutions.iter().map(|(_, substitution)| {

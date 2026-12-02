@@ -8,6 +8,7 @@ use super::pattern::{Pattern, compile};
 /// What a ruleset asks of its uninflected patterns (`Patterns::matches()`);
 /// test doubles implement it too.
 pub trait WordMatcher: Send + Sync {
+    /// Whether `word` is one of the patterns.
     fn matches(&self, word: &[u8]) -> bool;
 }
 
@@ -20,6 +21,7 @@ pub struct Patterns {
 }
 
 impl Patterns {
+    /// `new Patterns(...$patterns)`.
     pub fn new(patterns: impl IntoIterator<Item = Pattern>) -> Result<Self, PcreError> {
         let mut regex = b"/^(?:".to_vec();
         for (i, pattern) in patterns.into_iter().enumerate() {

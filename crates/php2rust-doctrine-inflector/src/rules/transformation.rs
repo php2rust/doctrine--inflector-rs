@@ -14,6 +14,7 @@ pub struct Transformation {
 }
 
 impl Transformation {
+    /// `new Transformation($pattern, $replacement)`.
     pub fn new(pattern: Pattern, replacement: impl Into<PhpString>) -> Self {
         Self {
             pattern,
@@ -21,10 +22,12 @@ impl Transformation {
         }
     }
 
+    /// The pattern a word must match.
     pub fn get_pattern(&self) -> &Pattern {
         &self.pattern
     }
 
+    /// The replacement for the match (`preg_replace()`'s).
     pub fn get_replacement(&self) -> &PhpString {
         &self.replacement
     }

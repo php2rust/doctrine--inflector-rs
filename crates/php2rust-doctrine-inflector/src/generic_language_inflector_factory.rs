@@ -1,5 +1,9 @@
 //! Upstream: doctrine/inflector src/GenericLanguageInflectorFactory.php
 
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared word inflectors, as PHP shares the objects (tests give doubles)"
+)]
 use std::sync::Arc;
 
 use crate::cached_word_inflector::CachedWordInflector;
@@ -19,6 +23,7 @@ pub struct GenericLanguageInflectorFactory {
 }
 
 impl GenericLanguageInflectorFactory {
+    /// The factory with a language's singular and plural rulesets.
     pub fn new(singular_ruleset: Ruleset, plural_ruleset: Ruleset) -> Self {
         Self {
             singular_rulesets: vec![singular_ruleset],
@@ -29,6 +34,10 @@ impl GenericLanguageInflectorFactory {
     /// `build()`. With no ruleset left (after a reset without new rules)
     /// PHP's `RulesetInflector` constructor throws an `ArgumentCountError`;
     /// its message here leaves out PHP's file and line.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "shared word inflectors, as PHP shares the objects (tests give doubles)"
+    )]
     pub fn build(&self) -> Result<Inflector, InflectorError> {
         Ok(Inflector::new(
             Arc::new(CachedWordInflector::new(Arc::new(ruleset_inflector(
@@ -40,6 +49,8 @@ impl GenericLanguageInflectorFactory {
         ))
     }
 
+    /// `withSingularRules()`: `singular_rules` are tried before the earlier
+    /// rulesets; `reset` drops those first.
     pub fn with_singular_rules(&mut self, singular_rules: Option<Ruleset>, reset: bool) {
         if reset {
             self.singular_rulesets = Vec::new();
@@ -50,6 +61,8 @@ impl GenericLanguageInflectorFactory {
         }
     }
 
+    /// `withPluralRules()`: `plural_rules` are tried before the earlier
+    /// rulesets; `reset` drops those first.
     pub fn with_plural_rules(&mut self, plural_rules: Option<Ruleset>, reset: bool) {
         if reset {
             self.plural_rulesets = Vec::new();
@@ -87,6 +100,7 @@ macro_rules! language_inflector_factory {
         pub struct InflectorFactory(GenericLanguageInflectorFactory);
 
         impl InflectorFactory {
+            /// `new InflectorFactory()`: the factory with the language's rules.
             pub fn new() -> Result<Self, InflectorError> {
                 Ok(Self(GenericLanguageInflectorFactory::new(
                     Self::get_singular_ruleset()?,

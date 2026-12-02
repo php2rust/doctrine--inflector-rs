@@ -10,14 +10,17 @@ pub struct Substitution {
 }
 
 impl Substitution {
+    /// `new Substitution($from, $to)`.
     pub fn new(from: Word, to: Word) -> Self {
         Self { from, to }
     }
 
+    /// The word to replace.
     pub fn get_from(&self) -> &Word {
         &self.from
     }
 
+    /// The word that replaces it.
     pub fn get_to(&self) -> &Word {
         &self.to
     }

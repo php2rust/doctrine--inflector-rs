@@ -3,6 +3,11 @@
 //!
 //! Upstream: doctrine/inflector tests/CachedWordInflectorTest.php
 
+#![expect(
+    clippy::disallowed_types,
+    reason = "the test and the code under test share the doubles, as PHPUnit shares the mocks"
+)]
+
 use std::sync::Arc;
 
 use php_value::PhpString;

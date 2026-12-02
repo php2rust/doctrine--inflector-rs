@@ -10,6 +10,7 @@ use crate::rules::{Patterns, Ruleset, Substitutions, Transformations};
 pub struct Rules;
 
 impl Rules {
+    /// `Rules::getSingularRuleset()`: the ruleset that singularizes words.
     pub fn get_singular_ruleset() -> Result<Ruleset, PcreError> {
         Ok(Ruleset::new(
             Transformations::new(Inflectible::get_singular()?),
@@ -18,6 +19,7 @@ impl Rules {
         ))
     }
 
+    /// `Rules::getPluralRuleset()`: the ruleset that pluralizes words.
     pub fn get_plural_ruleset() -> Result<Ruleset, PcreError> {
         Ok(Ruleset::new(
             Transformations::new(Inflectible::get_plural()?),

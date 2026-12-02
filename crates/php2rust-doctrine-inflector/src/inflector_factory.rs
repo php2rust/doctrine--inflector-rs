@@ -11,10 +11,13 @@ use crate::rules::{
 pub struct InflectorFactory;
 
 impl InflectorFactory {
+    /// `InflectorFactory::create()`: the English inflector factory.
     pub fn create() -> Result<Box<dyn LanguageInflectorFactory>, InflectorError> {
         Self::create_for_language(Language::ENGLISH)
     }
 
+    /// `InflectorFactory::createForLanguage()`: the factory for `language`, one of
+    /// the [`Language`] constants; any other is an `InvalidArgumentException`.
     pub fn create_for_language(
         language: &str,
     ) -> Result<Box<dyn LanguageInflectorFactory>, InflectorError> {
