@@ -2,6 +2,7 @@
 //!
 //! Upstream: none
 
+use std::error::Error;
 use std::fmt;
 
 use php_regex::PcreError;
@@ -32,7 +33,7 @@ impl fmt::Display for InflectorError {
     }
 }
 
-impl std::error::Error for InflectorError {}
+impl Error for InflectorError {}
 
 impl From<PcreError> for InflectorError {
     fn from(error: PcreError) -> Self {

@@ -208,6 +208,10 @@ pub const CAPITALIZE_DELIMITERS: &[u8] = b" \n\t\r\0\x0B-";
 
 /// `Doctrine\Inflector\Inflector`.
 #[derive(Clone)]
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared word inflectors, as PHP shares the objects (tests give doubles)"
+)]
 pub struct Inflector {
     singularizer: Arc<dyn WordInflector>,
     pluralizer: Arc<dyn WordInflector>,
@@ -232,6 +236,11 @@ fn preg_replace_or_throw(
 }
 
 impl Inflector {
+    /// `new Inflector($singularizer, $pluralizer)`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "shared word inflectors, as PHP shares the objects (tests give doubles)"
+    )]
     pub fn new(singularizer: Arc<dyn WordInflector>, pluralizer: Arc<dyn WordInflector>) -> Self {
         Self {
             singularizer,
@@ -240,6 +249,10 @@ impl Inflector {
     }
 
     /// Converts a word into the format for a Doctrine table name. Converts `ModelName` to `model_name`.
+    #[expect(
+        clippy::unused_self,
+        reason = "PHP's instance method: callers keep calling it on the inflector"
+    )]
     pub fn tableize(&self, word: &[u8]) -> Result<PhpString, InflectorError> {
         static TABLEIZE: OnceLock<Option<Pcre>> = OnceLock::new();
         let tableized =
@@ -249,6 +262,10 @@ impl Inflector {
     }
 
     /// Converts a word into the format for a Doctrine class name. Converts `table_name` to `TableName`.
+    #[expect(
+        clippy::unused_self,
+        reason = "PHP's instance method: callers keep calling it on the inflector"
+    )]
     pub fn classify(&self, word: &[u8]) -> PhpString {
         PhpString::from(str_replace(
             &[b" ", b"_", b"-"],
@@ -268,11 +285,19 @@ impl Inflector {
     /// ucwords function. This extends that behavior, however, by allowing the
     /// word delimiters to be configured, rather than only separating on
     /// whitespace; `None` takes [`CAPITALIZE_DELIMITERS`].
+    #[expect(
+        clippy::unused_self,
+        reason = "PHP's instance method: callers keep calling it on the inflector"
+    )]
     pub fn capitalize(&self, string: &[u8], delimiters: Option<&[u8]>) -> PhpString {
         PhpString::from(ucwords(string, delimiters.unwrap_or(CAPITALIZE_DELIMITERS)))
     }
 
     /// Checks if the given string seems like it has utf8 characters in it.
+    #[expect(
+        clippy::unused_self,
+        reason = "PHP's instance method: callers keep calling it on the inflector"
+    )]
     pub fn seems_utf8(&self, string: &[u8]) -> bool {
         let mut i = 0;
         while i < string.len() {
@@ -282,15 +307,15 @@ impl Inflector {
                 continue; // 0bbbbbbb
             }
 
-            let n = if byte & 0xE0 == 0xC0 {
+            let n = if byte & 0xe0 == 0xc0 {
                 1 // 110bbbbb
-            } else if byte & 0xF0 == 0xE0 {
+            } else if byte & 0xf0 == 0xe0 {
                 2 // 1110bbbb
-            } else if byte & 0xF8 == 0xF0 {
+            } else if byte & 0xf8 == 0xf0 {
                 3 // 11110bbb
-            } else if byte & 0xFC == 0xF8 {
+            } else if byte & 0xfc == 0xf8 {
                 4 // 111110bb
-            } else if byte & 0xFE == 0xFC {
+            } else if byte & 0xfe == 0xfc {
                 5 // 1111110b
             } else {
                 return false; // Does not match any model
@@ -299,7 +324,7 @@ impl Inflector {
             for _ in 0..n {
                 // n bytes matching 10bbbbbb follow ?
                 i += 1;
-                if i == string.len() || string[i] & 0xC0 != 0x80 {
+                if i == string.len() || string[i] & 0xc0 != 0x80 {
                     return false;
                 }
             }

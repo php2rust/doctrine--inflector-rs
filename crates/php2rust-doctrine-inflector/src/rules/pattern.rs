@@ -26,6 +26,8 @@ pub struct Pattern {
 }
 
 impl Pattern {
+    /// `new Pattern($pattern)`: a pattern without delimiters becomes
+    /// `/<pattern>/i`.
     pub fn new(pattern: impl Into<PhpString>) -> Result<Self, PcreError> {
         let pattern = pattern.into();
 
@@ -46,14 +48,17 @@ impl Pattern {
         })
     }
 
+    /// The pattern as given.
     pub fn get_pattern(&self) -> &PhpString {
         &self.pattern
     }
 
+    /// The regex made of the pattern.
     pub fn get_regex(&self) -> &PhpString {
         &self.regex
     }
 
+    /// Whether `word` matches the regex; never for a regex PHP rejects.
     pub fn matches(&self, word: &[u8]) -> bool {
         self.compiled
             .as_ref()

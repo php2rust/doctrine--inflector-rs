@@ -13,6 +13,7 @@ pub struct Transformations {
 }
 
 impl Transformations {
+    /// `new Transformations(...$transformations)`.
     pub fn new(transformations: impl IntoIterator<Item = Transformation>) -> Self {
         Self {
             transformations: transformations.into_iter().collect(),

@@ -3,13 +3,18 @@
 //!
 //! Upstream: doctrine/inflector tests/CachedWordInflectorTest.php
 
-use crate::support;
+#![expect(
+    clippy::disallowed_types,
+    reason = "the test and the code under test share the doubles, as PHPUnit shares the mocks"
+)]
 
 use std::sync::Arc;
 
 use php_value::PhpString;
 use php2rust_doctrine_inflector::{CachedWordInflector, WordInflector};
 use support::MockWordInflector;
+
+use crate::support;
 
 #[test]
 fn testInflect() {

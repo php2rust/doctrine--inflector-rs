@@ -8,6 +8,7 @@ use crate::rules::Pattern;
 pub struct Uninflected;
 
 impl Uninflected {
+    /// `Uninflected::getSingular()`: the words that singularizing leaves alone.
     pub fn get_singular() -> Result<Vec<Pattern>, PcreError> {
         let mut patterns = Self::get_default()?;
 
@@ -30,6 +31,7 @@ impl Uninflected {
         Ok(patterns)
     }
 
+    /// `Uninflected::getPlural()`: the words that pluralizing leaves alone.
     pub fn get_plural() -> Result<Vec<Pattern>, PcreError> {
         let mut patterns = Self::get_default()?;
 

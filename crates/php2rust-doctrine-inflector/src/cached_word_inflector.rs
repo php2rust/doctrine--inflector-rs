@@ -1,19 +1,28 @@
 //! Upstream: doctrine/inflector src/CachedWordInflector.php
 
 use std::collections::HashMap;
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::{Arc, Mutex};
 
 use php_value::PhpString;
 
 use crate::word_inflector::WordInflector;
 
 /// `Doctrine\Inflector\CachedWordInflector`: each word inflected once.
+#[expect(
+    clippy::disallowed_types,
+    reason = "shared word inflectors, as PHP shares the objects (tests give doubles)"
+)]
 pub struct CachedWordInflector {
     word_inflector: Arc<dyn WordInflector>,
     cache: Mutex<HashMap<Vec<u8>, PhpString>>,
 }
 
 impl CachedWordInflector {
+    /// `new CachedWordInflector($wordInflector)`.
+    #[expect(
+        clippy::disallowed_types,
+        reason = "shared word inflectors, as PHP shares the objects (tests give doubles)"
+    )]
     pub fn new(word_inflector: Arc<dyn WordInflector>) -> Self {
         Self {
             word_inflector,
@@ -24,20 +33,16 @@ impl CachedWordInflector {
 
 impl WordInflector for CachedWordInflector {
     fn inflect(&self, word: &[u8]) -> PhpString {
-        let cached = self
-            .cache
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .get(word)
-            .cloned();
-        if let Some(inflected) = cached {
-            return inflected;
+        // A poisoned cache is only skipped: the word is inflected again.
+        if let Ok(cache) = self.cache.lock()
+            && let Some(inflected) = cache.get(word)
+        {
+            return inflected.clone();
         }
         let inflected = self.word_inflector.inflect(word);
-        self.cache
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner)
-            .insert(word.to_vec(), inflected.clone());
+        if let Ok(mut cache) = self.cache.lock() {
+            cache.insert(word.to_vec(), inflected.clone());
+        }
         inflected
     }
 }

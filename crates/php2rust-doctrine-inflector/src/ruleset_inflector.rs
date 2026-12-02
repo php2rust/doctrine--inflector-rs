@@ -20,6 +20,8 @@ pub struct RulesetInflector {
 }
 
 impl RulesetInflector {
+    /// `new RulesetInflector($ruleset, ...$rulesets)`: the rulesets in the
+    /// order they are tried.
     pub fn new(ruleset: Ruleset, rulesets: impl IntoIterator<Item = Ruleset>) -> Self {
         let mut all = vec![ruleset];
         all.extend(rulesets);

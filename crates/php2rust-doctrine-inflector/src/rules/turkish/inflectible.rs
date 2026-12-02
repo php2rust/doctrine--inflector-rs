@@ -8,10 +8,12 @@ use crate::rules::{Pattern, Substitution, Transformation, Word};
 pub struct Inflectible;
 
 impl Inflectible {
+    /// `Inflectible::getSingular()`: the transformations from plural to singular.
     pub fn get_singular() -> Result<Vec<Transformation>, PcreError> {
         Ok(vec![Transformation::new(Pattern::new("/l[ae]r$/i")?, "")])
     }
 
+    /// `Inflectible::getPlural()`: the transformations from singular to plural.
     pub fn get_plural() -> Result<Vec<Transformation>, PcreError> {
         Ok(vec![
             Transformation::new(Pattern::new("/([eöiü][^aoıueöiü]{0,6})$/u")?, r"\1ler"),
@@ -19,6 +21,7 @@ impl Inflectible {
         ])
     }
 
+    /// `Inflectible::getIrregular()`: the irregular singular-to-plural words.
     pub fn get_irregular() -> Vec<Substitution> {
         vec![
             Substitution::new(Word::new("ben"), Word::new("biz")),

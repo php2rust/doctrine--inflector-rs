@@ -9,10 +9,12 @@ pub struct Word {
 }
 
 impl Word {
+    /// `new Word($word)`.
     pub fn new(word: impl Into<PhpString>) -> Self {
         Self { word: word.into() }
     }
 
+    /// The word.
     pub fn get_word(&self) -> &PhpString {
         &self.word
     }

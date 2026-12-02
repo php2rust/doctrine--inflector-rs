@@ -3,13 +3,18 @@
 //!
 //! Upstream: doctrine/inflector tests/Rules/RulesetTest.php
 
-use crate::support;
+#![expect(
+    clippy::disallowed_types,
+    reason = "the test and the code under test share the doubles, as PHPUnit shares the mocks"
+)]
 
 use std::sync::Arc;
 
 use php2rust_doctrine_inflector::WordInflector;
 use php2rust_doctrine_inflector::rules::{Ruleset, WordMatcher};
 use support::{MockWordInflector, MockWordMatcher};
+
+use crate::support;
 
 struct TestCase {
     regular: Arc<dyn WordInflector>,

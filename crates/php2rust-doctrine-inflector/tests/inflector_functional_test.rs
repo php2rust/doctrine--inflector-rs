@@ -3,10 +3,10 @@
 //!
 //! Upstream: doctrine/inflector tests/InflectorFunctionalTest.php
 
-use crate::support;
-
 use php2rust_doctrine_inflector::{Inflector, InflectorFactory};
 use support::{provider, text};
+
+use crate::support;
 
 fn create_inflector() -> Inflector {
     InflectorFactory::create().unwrap().build().unwrap()
