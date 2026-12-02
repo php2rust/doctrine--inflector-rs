@@ -8,13 +8,7 @@
 //!
 //! Upstream: none
 
-#![allow(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    reason = "test helpers; a panic is a test failure"
-)]
-
-mod support;
+use crate::support;
 
 use php_value::PhpString;
 use php2rust_doctrine_inflector::{InflectorError, InflectorFactory, Language};

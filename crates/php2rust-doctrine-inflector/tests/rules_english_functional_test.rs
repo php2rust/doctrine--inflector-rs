@@ -4,9 +4,7 @@
 //!
 //! Upstream: doctrine/inflector tests/Rules/English/EnglishFunctionalTest.php
 
-#![allow(non_snake_case)]
-
-mod support;
+use crate::support;
 
 use php2rust_doctrine_inflector::Language;
 use support::language_functional_test_case::{
