@@ -4,10 +4,10 @@
 //!
 //! Upstream: doctrine/inflector tests/Rules/Portuguese/PortugueseFunctionalTest.php
 
-use crate::support;
-
 use php2rust_doctrine_inflector::Language;
 use support::language_functional_test_case::{test_inflecting_plurals, test_inflecting_singulars};
+
+use crate::support;
 
 #[test]
 fn testInflectingSingulars() {

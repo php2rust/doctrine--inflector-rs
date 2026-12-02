@@ -282,15 +282,15 @@ impl Inflector {
                 continue; // 0bbbbbbb
             }
 
-            let n = if byte & 0xE0 == 0xC0 {
+            let n = if byte & 0xe0 == 0xc0 {
                 1 // 110bbbbb
-            } else if byte & 0xF0 == 0xE0 {
+            } else if byte & 0xf0 == 0xe0 {
                 2 // 1110bbbb
-            } else if byte & 0xF8 == 0xF0 {
+            } else if byte & 0xf8 == 0xf0 {
                 3 // 11110bbb
-            } else if byte & 0xFC == 0xF8 {
+            } else if byte & 0xfc == 0xf8 {
                 4 // 111110bb
-            } else if byte & 0xFE == 0xFC {
+            } else if byte & 0xfe == 0xfc {
                 5 // 1111110b
             } else {
                 return false; // Does not match any model
@@ -299,7 +299,7 @@ impl Inflector {
             for _ in 0..n {
                 // n bytes matching 10bbbbbb follow ?
                 i += 1;
-                if i == string.len() || string[i] & 0xC0 != 0x80 {
+                if i == string.len() || string[i] & 0xc0 != 0x80 {
                     return false;
                 }
             }

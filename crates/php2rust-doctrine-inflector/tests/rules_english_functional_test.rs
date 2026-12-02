@@ -4,13 +4,13 @@
 //!
 //! Upstream: doctrine/inflector tests/Rules/English/EnglishFunctionalTest.php
 
-use crate::support;
-
 use php2rust_doctrine_inflector::Language;
 use support::language_functional_test_case::{
     create_inflector, test_inflecting_plurals, test_inflecting_singulars,
 };
 use support::{provider, text};
+
+use crate::support;
 
 #[test]
 fn testInflectingSingulars() {

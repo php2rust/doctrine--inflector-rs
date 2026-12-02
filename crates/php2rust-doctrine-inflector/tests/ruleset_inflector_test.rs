@@ -3,8 +3,6 @@
 //!
 //! Upstream: doctrine/inflector tests/RulesetInflectorTest.php
 
-use crate::support;
-
 use std::sync::Arc;
 
 use php_value::PhpString;
@@ -13,6 +11,8 @@ use php2rust_doctrine_inflector::rules::{
 };
 use php2rust_doctrine_inflector::{RulesetInflector, WordInflector};
 use support::{MockWordInflector, MockWordMatcher};
+
+use crate::support;
 
 /// The parts of a mocked `Ruleset`.
 #[derive(Default)]

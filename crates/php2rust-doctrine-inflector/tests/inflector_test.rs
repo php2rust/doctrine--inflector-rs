@@ -3,12 +3,12 @@
 //!
 //! Upstream: doctrine/inflector tests/InflectorTest.php
 
-use crate::support;
-
 use std::sync::Arc;
 
 use php2rust_doctrine_inflector::Inflector;
 use support::{MockWordInflector, provider, text};
+
+use crate::support;
 
 struct TestCase {
     singular_inflector: Arc<MockWordInflector>,

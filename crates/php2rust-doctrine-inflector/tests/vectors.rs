@@ -8,12 +8,12 @@
 //!
 //! Upstream: none
 
-use crate::support;
-
 use php_value::PhpString;
 use php2rust_doctrine_inflector::{InflectorError, InflectorFactory, Language};
 use serde_json::{Value as Json, json};
 use support::{data, hex, text};
+
+use crate::support;
 
 const LANGUAGES: [(&str, &str); 8] = [
     ("English", Language::ENGLISH),

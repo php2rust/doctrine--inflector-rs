@@ -3,13 +3,13 @@
 //!
 //! Upstream: doctrine/inflector tests/CachedWordInflectorTest.php
 
-use crate::support;
-
 use std::sync::Arc;
 
 use php_value::PhpString;
 use php2rust_doctrine_inflector::{CachedWordInflector, WordInflector};
 use support::MockWordInflector;
+
+use crate::support;
 
 #[test]
 fn testInflect() {

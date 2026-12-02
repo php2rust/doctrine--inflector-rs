@@ -75,13 +75,12 @@ fn ruleset_inflector(rulesets: &[Ruleset]) -> Result<RulesetInflector, Inflector
 /// [`GenericLanguageInflectorFactory`] built from its `Rules`.
 macro_rules! language_inflector_factory {
     ($upstream:literal) => {
+        use super::rules::Rules;
         use crate::error::InflectorError;
         use crate::generic_language_inflector_factory::GenericLanguageInflectorFactory;
         use crate::inflector::Inflector;
         use crate::language_inflector_factory::LanguageInflectorFactory;
         use crate::rules::Ruleset;
-
-        use super::rules::Rules;
 
         #[doc = concat!("`", $upstream, "`.")]
         #[derive(Clone)]
