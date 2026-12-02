@@ -11,32 +11,31 @@
     reason = "test helpers; a panic is a test failure"
 )]
 
-use std::sync::{Mutex, OnceLock};
+use std::sync::Mutex;
 
 use php_value::PhpString;
 use php2rust_doctrine_inflector::WordInflector;
 use php2rust_doctrine_inflector::rules::WordMatcher;
+use php2rust_test_support::vectors;
 use serde_json::Value as Json;
 
 pub fn data() -> &'static Json {
-    static DATA: OnceLock<Json> = OnceLock::new();
-    DATA.get_or_init(|| serde_json::from_str(include_str!("../data/inflector.json")).unwrap())
+    php2rust_test_support::vectors!("inflector.json")
+        .expect("tests/data/inflector.json (scripts/record.sh)")
 }
 
+/// `bin2hex()` output back to bytes.
 pub fn hex(json: &Json) -> Vec<u8> {
-    let text = json.as_str().unwrap().as_bytes();
-    text.chunks(2)
-        .map(|pair| u8::from_str_radix(std::str::from_utf8(pair).unwrap(), 16).unwrap())
-        .collect()
+    vectors::hex(json).expect("recorded hex")
 }
 
 /// The rows of a data provider, e.g. `EnglishFunctionalTest::dataSampleWords`.
 pub fn provider(name: &str) -> Vec<Vec<Vec<u8>>> {
-    data()["providers"][name]
-        .as_array()
-        .unwrap_or_else(|| panic!("no provider {name}"))
+    vectors::lookup(data(), &["providers", name])
+        .and_then(vectors::rows)
+        .unwrap_or_else(|e| panic!("no provider {name}: {e}"))
         .iter()
-        .map(|row| row.as_array().unwrap().iter().map(hex).collect())
+        .map(|row| row.args.iter().map(hex).collect())
         .collect()
 }
 
