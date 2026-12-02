@@ -127,10 +127,6 @@ pub fn mb_strtolower(s: &[u8]) -> Vec<u8> {
 
 /// `preg_replace($regex, $replacement, $subject)`: `None` for PHP's `null`
 /// (an invalid pattern or a failed match).
-pub fn preg_replace(
-    regex: Option<&Pcre>,
-    replacement: &[u8],
-    subject: &[u8],
-) -> Option<Vec<u8>> {
+pub fn preg_replace(regex: Option<&Pcre>, replacement: &[u8], subject: &[u8]) -> Option<Vec<u8>> {
     regex?.replace(subject, replacement).ok()
 }
