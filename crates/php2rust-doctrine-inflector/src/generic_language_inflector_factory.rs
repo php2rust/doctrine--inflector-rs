@@ -13,9 +13,11 @@ use crate::rules::Ruleset;
 use crate::ruleset_inflector::RulesetInflector;
 
 /// `Doctrine\Inflector\GenericLanguageInflectorFactory`: the state and the
-/// final methods; a language's factory gives its two rulesets to `new()`
-/// (PHP's abstract `getSingularRuleset()` / `getPluralRuleset()`) and
-/// delegates [`crate::LanguageInflectorFactory`] to it.
+/// final methods.
+///
+/// A language's factory gives its two rulesets to `new()` (PHP's abstract
+/// `getSingularRuleset()` / `getPluralRuleset()`) and delegates
+/// [`crate::LanguageInflectorFactory`] to it.
 #[derive(Clone)]
 pub struct GenericLanguageInflectorFactory {
     singular_rulesets: Vec<Ruleset>,
