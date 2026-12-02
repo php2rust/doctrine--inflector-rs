@@ -3,13 +3,6 @@
 //!
 //! Upstream: doctrine/inflector tests/NoopWordInflectorTest.php
 
-#![allow(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    reason = "test helpers; a panic is a test failure"
-)]
-#![allow(non_snake_case)]
-
 use php_value::PhpString;
 use php2rust_doctrine_inflector::{NoopWordInflector, WordInflector};
 

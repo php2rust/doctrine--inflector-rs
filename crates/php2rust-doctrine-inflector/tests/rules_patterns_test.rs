@@ -3,13 +3,6 @@
 //!
 //! Upstream: doctrine/inflector tests/Rules/PatternsTest.php
 
-#![allow(
-    clippy::unwrap_used,
-    clippy::expect_used,
-    reason = "test helpers; a panic is a test failure"
-)]
-#![allow(non_snake_case)]
-
 use php2rust_doctrine_inflector::rules::{Pattern, Patterns, WordMatcher};
 
 #[test]
