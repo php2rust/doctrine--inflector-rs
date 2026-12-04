@@ -6,7 +6,7 @@ cd "$root"
 export MSYS_NO_PATHCONV=1
 [[ -d upstream/doctrine/inflector ]] || { echo "Fetch upstream first" >&2; exit 1; }
 mkdir -p oracle/out
-out=crates/php2rust-doctrine-inflector/tests/data/inflector.json
+out=tests/data/inflector.json
 tmp=$(mktemp -p oracle/out)
 trap 'rm -f "$tmp"' EXIT
 docker compose -f oracle/compose.yaml run --rm -T php oracle/recorders/inflector.php > "$tmp"

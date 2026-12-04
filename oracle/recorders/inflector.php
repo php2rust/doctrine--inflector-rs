@@ -1,6 +1,6 @@
 <?php
 // Records doctrine/inflector for the Rust port:
-// crates/php2rust-doctrine-inflector/tests/data/inflector.json.
+// tests/data/inflector.json.
 //
 //   scripts/record.sh inflector
 //

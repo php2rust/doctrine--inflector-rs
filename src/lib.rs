@@ -9,7 +9,7 @@
 #![forbid(unsafe_code)]
 
 #[cfg(doctest)]
-#[doc = include_str!("../README.md")]
+#[doc = include_str!("../docs/port.md")]
 struct ReadmeExample;
 
 mod cached_word_inflector;
