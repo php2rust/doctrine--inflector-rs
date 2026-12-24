@@ -1,7 +1,7 @@
 //! Upstream: doctrine/inflector src/Rules/Pattern.php
 
-use php_regex::{Pcre, PcreError};
-use php_value::PhpString;
+use php2rs_compatibility_tools::regex::{Pcre, PcreError};
+use php2rs_compatibility_tools::value::PhpString;
 
 /// A compiled pattern: `None` for one PHP rejects (`preg_match()` warns
 /// and returns `false`).

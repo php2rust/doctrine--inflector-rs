@@ -1,6 +1,6 @@
 //! Upstream: doctrine/inflector src/Rules/Substitutions.php
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 use super::substitution::Substitution;
 use crate::php::strtolower;

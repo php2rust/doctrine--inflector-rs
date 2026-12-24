@@ -10,8 +10,8 @@
 
 use std::sync::Arc;
 
-use php_value::PhpString;
-use php2rust_doctrine_inflector::{CachedWordInflector, WordInflector};
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_doctrine_inflector::{CachedWordInflector, WordInflector};
 use support::MockWordInflector;
 
 use crate::support;

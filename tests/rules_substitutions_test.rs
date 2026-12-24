@@ -3,9 +3,9 @@
 //!
 //! Upstream: doctrine/inflector tests/Rules/SubstitutionsTest.php
 
-use php_value::PhpString;
-use php2rust_doctrine_inflector::WordInflector;
-use php2rust_doctrine_inflector::rules::{Substitution, Substitutions, Word};
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_doctrine_inflector::WordInflector;
+use php2rs_doctrine_inflector::rules::{Substitution, Substitutions, Word};
 
 fn set_up() -> Substitutions {
     let substitutions = [Substitution::new(Word::new("spins"), Word::new("spinor"))];

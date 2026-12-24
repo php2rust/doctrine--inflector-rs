@@ -4,7 +4,7 @@
 //!
 //! Upstream: doctrine/inflector tests/Rules/English/EnglishFunctionalTest.php
 
-use php2rust_doctrine_inflector::Language;
+use php2rs_doctrine_inflector::Language;
 use support::language_functional_test_case::{
     create_inflector, test_inflecting_plurals, test_inflecting_singulars,
 };

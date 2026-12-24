@@ -2,8 +2,8 @@
 
 use std::sync::{Arc, OnceLock};
 
-use php_regex::Pcre;
-use php_value::PhpString;
+use php2rs_compatibility_tools::regex::Pcre;
+use php2rs_compatibility_tools::value::PhpString;
 
 use crate::error::InflectorError;
 use crate::php::{

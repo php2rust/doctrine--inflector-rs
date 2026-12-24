@@ -3,7 +3,7 @@
 //!
 //! Upstream: doctrine/inflector tests/Rules/PatternsTest.php
 
-use php2rust_doctrine_inflector::rules::{Pattern, Patterns, WordMatcher};
+use php2rs_doctrine_inflector::rules::{Pattern, Patterns, WordMatcher};
 
 #[test]
 fn testMatches() {

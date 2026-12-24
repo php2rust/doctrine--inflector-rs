@@ -1,10 +1,10 @@
 //! The PHP string functions the inflector calls, written from PHP's manual
 //! and checked against PHP 8.4.27 (`tests/data/inflector.json`,
-//! oracle/recorders/inflector.php). php2rust-value has none of them yet.
+//! oracle/recorders/inflector.php). `php2rs_compatibility_tools::value` has none of them yet.
 //!
 //! Upstream: none
 
-use php_regex::Pcre;
+use php2rs_compatibility_tools::regex::Pcre;
 
 /// `strtolower()`: ASCII only (PHP 8.2+).
 pub fn strtolower(s: &[u8]) -> Vec<u8> {

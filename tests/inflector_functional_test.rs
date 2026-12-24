@@ -3,7 +3,7 @@
 //!
 //! Upstream: doctrine/inflector tests/InflectorFunctionalTest.php
 
-use php2rust_doctrine_inflector::{Inflector, InflectorFactory};
+use php2rs_doctrine_inflector::{Inflector, InflectorFactory};
 use support::{provider, text};
 
 use crate::support;

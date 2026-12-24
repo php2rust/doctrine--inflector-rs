@@ -3,8 +3,8 @@
 //!
 //! Upstream: doctrine/inflector tests/Rules/PatternTest.php
 
-use php_value::PhpString;
-use php2rust_doctrine_inflector::rules::Pattern;
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_doctrine_inflector::rules::Pattern;
 
 fn set_up() -> Pattern {
     Pattern::new("test").unwrap()

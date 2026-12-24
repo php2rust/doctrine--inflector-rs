@@ -10,11 +10,11 @@
 
 use std::sync::Arc;
 
-use php_value::PhpString;
-use php2rust_doctrine_inflector::rules::{
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_doctrine_inflector::rules::{
     Pattern, Patterns, Ruleset, Substitution, Substitutions, Transformations, Word, WordMatcher,
 };
-use php2rust_doctrine_inflector::{RulesetInflector, WordInflector};
+use php2rs_doctrine_inflector::{RulesetInflector, WordInflector};
 use support::{MockWordInflector, MockWordMatcher};
 
 use crate::support;

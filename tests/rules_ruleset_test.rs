@@ -10,8 +10,8 @@
 
 use std::sync::Arc;
 
-use php2rust_doctrine_inflector::WordInflector;
-use php2rust_doctrine_inflector::rules::{Ruleset, WordMatcher};
+use php2rs_doctrine_inflector::WordInflector;
+use php2rs_doctrine_inflector::rules::{Ruleset, WordMatcher};
 use support::{MockWordInflector, MockWordMatcher};
 
 use crate::support;

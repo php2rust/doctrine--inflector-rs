@@ -1,6 +1,6 @@
 //! Upstream: doctrine/inflector src/Rules/Esperanto/Rules.php
 
-use php_regex::PcreError;
+use php2rs_compatibility_tools::regex::PcreError;
 
 use super::inflectible::Inflectible;
 use super::uninflected::Uninflected;

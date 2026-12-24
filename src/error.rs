@@ -5,8 +5,9 @@
 use std::error::Error;
 use std::fmt;
 
-use php_regex::PcreError;
-use php_value::Thrown;
+use php2rs_compatibility_tools::regex::PcreError;
+use php2rs_compatibility_tools::value as php_value;
+use php2rs_compatibility_tools::value::Thrown;
 
 /// An inflector error.
 #[derive(Debug, Clone, PartialEq, Eq)]

@@ -13,10 +13,11 @@
 
 use std::sync::Mutex;
 
-use php_value::PhpString;
-use php2rust_doctrine_inflector::WordInflector;
-use php2rust_doctrine_inflector::rules::WordMatcher;
-use php2rust_test_support::vectors;
+use php2rs_compatibility_tools::test_support as php2rust_test_support;
+use php2rs_compatibility_tools::test_support::vectors;
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_doctrine_inflector::WordInflector;
+use php2rs_doctrine_inflector::rules::WordMatcher;
 use serde_json::Value as Json;
 
 pub fn data() -> &'static Json {

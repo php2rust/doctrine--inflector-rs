@@ -3,9 +3,9 @@
 //!
 //! Upstream: doctrine/inflector tests/Rules/TransformationsTest.php
 
-use php_value::PhpString;
-use php2rust_doctrine_inflector::WordInflector;
-use php2rust_doctrine_inflector::rules::{Pattern, Transformation, Transformations};
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_doctrine_inflector::WordInflector;
+use php2rs_doctrine_inflector::rules::{Pattern, Transformation, Transformations};
 
 #[test]
 fn testInflect() {

@@ -1,6 +1,6 @@
 //! Upstream: doctrine/inflector src/Rules/French/Uninflected.php
 
-use php_regex::PcreError;
+use php2rs_compatibility_tools::regex::PcreError;
 
 use crate::rules::Pattern;
 

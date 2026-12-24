@@ -1,6 +1,6 @@
 //! Upstream: doctrine/inflector src/WordInflector.php
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 /// `Doctrine\Inflector\WordInflector`.
 pub trait WordInflector: Send + Sync {

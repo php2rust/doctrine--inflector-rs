@@ -1,6 +1,6 @@
 //! Upstream: doctrine/inflector src/NoopWordInflector.php
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 use crate::word_inflector::WordInflector;
 
