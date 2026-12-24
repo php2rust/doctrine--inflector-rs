@@ -3,8 +3,8 @@
 //!
 //! Upstream: doctrine/inflector tests/Rules/SubstitutionTest.php
 
-use php_value::PhpString;
-use php2rust_doctrine_inflector::rules::{Substitution, Word};
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_doctrine_inflector::rules::{Substitution, Word};
 
 fn set_up() -> Substitution {
     Substitution::new(Word::new("from"), Word::new("to"))

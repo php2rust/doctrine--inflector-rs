@@ -5,10 +5,10 @@
 
 use std::any::Any;
 
-use php2rust_doctrine_inflector::rules::{
+use php2rs_doctrine_inflector::rules::{
     english, esperanto, french, norwegian_bokmal, portuguese, spanish, turkish,
 };
-use php2rust_doctrine_inflector::{
+use php2rs_doctrine_inflector::{
     InflectorError, InflectorFactory, Language, LanguageInflectorFactory,
 };
 

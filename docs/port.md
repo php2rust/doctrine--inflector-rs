@@ -1,12 +1,12 @@
 # Doctrine Inflector
 
-Private workspace crate: a port of `doctrine/inflector` 2.1.0 (`6d6c9627`).
+A port of `doctrine/inflector` 2.1.0 (`6d6c9627`).
 MIT; Doctrine source and tests copyright the Doctrine Project. Unofficial,
 not affiliated with or endorsed by Doctrine.
 
 ```rust
-use php2rust_doctrine_inflector::{InflectorFactory, Language};
-use php_value::PhpString;
+use php2rs_doctrine_inflector::{InflectorFactory, Language};
+use php2rs_compatibility_tools::value::PhpString;
 
 let inflector = InflectorFactory::create().unwrap().build().unwrap();
 assert_eq!(PhpString::from("model_name"), inflector.tableize(b"ModelName").unwrap());

@@ -1,7 +1,7 @@
 //! Upstream: doctrine/inflector src/Rules/Patterns.php
 
-use php_regex::{Pcre, PcreError};
-use php_value::PhpString;
+use php2rs_compatibility_tools::regex::{Pcre, PcreError};
+use php2rs_compatibility_tools::value::PhpString;
 
 use super::pattern::{Pattern, compile};
 

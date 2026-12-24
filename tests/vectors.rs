@@ -10,12 +10,12 @@
 //!
 //! Upstream: none
 
-use php_value::PhpString;
-use php2rust_doctrine_inflector::rules::{
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_doctrine_inflector::rules::{
     Pattern, Patterns, Ruleset, Substitution, Substitutions, Transformation, Transformations, Word,
     WordMatcher,
 };
-use php2rust_doctrine_inflector::{InflectorError, InflectorFactory, Language, WordInflector};
+use php2rs_doctrine_inflector::{InflectorError, InflectorFactory, Language, WordInflector};
 use serde_json::{Value as Json, json};
 use support::{data, hex, text};
 

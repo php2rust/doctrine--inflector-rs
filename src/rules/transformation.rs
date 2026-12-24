@@ -1,6 +1,6 @@
 //! Upstream: doctrine/inflector src/Rules/Transformation.php
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 use super::pattern::Pattern;
 use crate::php::preg_replace;

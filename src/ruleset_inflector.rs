@@ -8,7 +8,7 @@
 //!
 //! Upstream: doctrine/inflector src/RulesetInflector.php
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 use crate::rules::Ruleset;
 use crate::word_inflector::WordInflector;

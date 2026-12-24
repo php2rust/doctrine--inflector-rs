@@ -3,8 +3,8 @@
 //!
 //! Upstream: doctrine/inflector tests/Rules/WordTest.php
 
-use php_value::PhpString;
-use php2rust_doctrine_inflector::rules::Word;
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_doctrine_inflector::rules::Word;
 
 #[test]
 fn testGetWord() {

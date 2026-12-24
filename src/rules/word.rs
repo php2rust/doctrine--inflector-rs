@@ -1,6 +1,6 @@
 //! Upstream: doctrine/inflector src/Rules/Word.php
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 /// `Doctrine\Inflector\Rules\Word`.
 #[derive(Debug, Clone, PartialEq, Eq)]

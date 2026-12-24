@@ -5,7 +5,7 @@
 
 #![allow(dead_code, reason = "each test file uses some of the helpers")]
 
-use php2rust_doctrine_inflector::{Inflector, InflectorFactory};
+use php2rs_doctrine_inflector::{Inflector, InflectorFactory};
 
 use super::{provider, text};
 

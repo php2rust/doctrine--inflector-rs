@@ -10,7 +10,7 @@
 
 use std::sync::Arc;
 
-use php2rust_doctrine_inflector::Inflector;
+use php2rs_doctrine_inflector::Inflector;
 use support::{MockWordInflector, provider, text};
 
 use crate::support;

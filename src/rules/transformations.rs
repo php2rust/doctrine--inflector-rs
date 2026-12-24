@@ -1,6 +1,6 @@
 //! Upstream: doctrine/inflector src/Rules/Transformations.php
 
-use php_value::PhpString;
+use php2rs_compatibility_tools::value::PhpString;
 
 use super::transformation::Transformation;
 use crate::word_inflector::WordInflector;
