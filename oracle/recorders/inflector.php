@@ -11,7 +11,11 @@
 // (default and '-_ ' delimiters), seemsUtf8(), unaccent() and urlize() of
 // the providers' strings, hand-picked ones (accents, Greek sigma, Turkish
 // I, ISO-8859-1 bytes, invalid UTF-8) and 400 drawn with mt_rand(); an
-// exception is [class, message]. Strings are hex.
+// exception is [class, message]. "delimiters": capitalize() with character
+// lists that hold ranges, on a string that shows for each byte whether it is
+// a delimiter. "patterns": Pattern, Patterns and Transformation of one
+// pattern, also ones PHP rejects. "custom": withSingularRules() and
+// withPluralRules(), with and without a reset. Strings are hex.
 
 declare(strict_types=1);
 
@@ -24,6 +28,7 @@ namespace PHPUnit\Framework {
 namespace {
     use Doctrine\Inflector\InflectorFactory;
     use Doctrine\Inflector\Language;
+    use Doctrine\Inflector\Rules;
 
     $root = dirname(__DIR__, 2) . '/upstream/doctrine/inflector';
     spl_autoload_register(static function (string $class) use ($root): void {
@@ -151,11 +156,71 @@ namespace {
         ];
     }
 
+    // PHP warns about invalid ranges and patterns; only results are recorded.
+    set_error_handler(static fn (): bool => true);
+
+    $allBytes = '';
+    for ($byte = 0; $byte < 256; $byte++) {
+        $allBytes .= "\x7F" . chr($byte) . 'q';
+    }
+    $delimiters = [];
+    foreach ([
+        '', 'a..e', 'a..', '..e', '..', '...', '....', 'a...e', 'e..a', 'a..c..e', 'a..cx..z', 'a..a', '.a..c',
+        'a.c', 'a..c.', '-a..c_', 'a....c', "\x00..\x02", "\xFD..\xFF", '+....', '..a..c', 'e..a..g', 'z..a..',
+        'a....', '....e', 'a..c...', 'a..c....g', 'a..b..', 'b..a..d', '....a..c', "\x00..\xFF",
+    ] as $list) {
+        $delimiters[] = [
+            'list' => bin2hex($list),
+            'capitalized' => array_map(
+                static fn (string $s): string => bin2hex($inflector->capitalize($s, $list)),
+                [$allBytes, 'a-b.c d', 'banana.split'],
+            ),
+        ];
+    }
+
+    $patterns = [];
+    foreach (['x', '/x/', '/X/', '(', '/(/', '/x', '/', '', 'a/b', 'a\\/b', '#x#', '/x/k', '/x/u', '(a)|(x)'] as $p) {
+        $pattern = new Rules\Pattern($p);
+        $combined = new Rules\Patterns($pattern, new Rules\Pattern('last'));
+        $transformation = new Rules\Transformation($pattern, '[\\0]');
+        $cases = [];
+        foreach (['x', 'X', 'axa', 'a/b', 'last', '', "x\n", "x\xE9", "\xC3\xA9x"] as $word) {
+            $cases[] = [
+                'word' => bin2hex($word),
+                'matches' => $pattern->matches($word),
+                'combined' => $combined->matches($word),
+                'transformed' => bin2hex($transformation->inflect($word)),
+            ];
+        }
+        $patterns[] = ['pattern' => bin2hex($p), 'regex' => bin2hex($pattern->getRegex()), 'cases' => $cases];
+    }
+
+    $ruleset = static fn (string $from, string $to, string $uninflected): Rules\Ruleset => new Rules\Ruleset(
+        new Rules\Transformations(new Rules\Transformation(new Rules\Pattern($from), $to)),
+        new Rules\Patterns(new Rules\Pattern($uninflected)),
+        new Rules\Substitutions(new Rules\Substitution(new Rules\Word('ox'), new Rules\Word('oxes'))),
+    );
+    $custom = [];
+    foreach (['added' => false, 'reset' => true] as $name => $reset) {
+        $built = InflectorFactory::create()
+            ->withSingularRules($ruleset('/^(foo)bars$/i', '\1baz', 'news'), $reset)
+            ->withSingularRules($ruleset('/^(qu)uxes$/i', '\1ux', 'series'))
+            ->withPluralRules(null)
+            ->withPluralRules($ruleset('/^(foo)baz$/i', '\1bars', 'sheep'), $reset)
+            ->build();
+        foreach (['foobars', 'FooBars', 'quuxes', 'news', 'ox', 'Ox', 'people', 'foobaz', 'sheep', 'child', ''] as $word) {
+            $custom[$name][] = [bin2hex($word), bin2hex($built->singularize($word)), bin2hex($built->pluralize($word))];
+        }
+    }
+
     echo json_encode([
         'php' => PHP_VERSION,
         'providers' => $providers,
         'words' => array_map('bin2hex', $variants),
         'inflected' => $inflected,
         'strings' => $stringResults,
+        'delimiters' => $delimiters,
+        'patterns' => $patterns,
+        'custom' => $custom,
     ], JSON_THROW_ON_ERROR), "\n";
 }
