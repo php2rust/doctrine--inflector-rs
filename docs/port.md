@@ -26,14 +26,5 @@ assert_eq!(PhpString::from("chevaux"), french.pluralize(b"cheval"));
 | `Inflector`: `tableize()` (with PHP's `RuntimeException` for invalid UTF-8), `classify()`, `camelize()`, `capitalize()`, `seemsUtf8()`, `unaccent()` (UTF-8 table or ISO-8859-1), `urlize()`, `singularize()`, `pluralize()`; PHP's `mb_strtolower()`, `ucwords()`, `strtr()` and `str_replace()` on bytes | `Inflector.php` | InflectorTest (9), InflectorFunctionalTest (5); 1,358 recorded strings through each method |
 | `InflectorFactory::create()`, `createForLanguage()` and its `InvalidArgumentException`, `Language`, `LanguageInflectorFactory`, `GenericLanguageInflectorFactory` (`withSingularRules()`, `withPluralRules()`, `build()`) | `InflectorFactory.php`, `Language.php`, `LanguageInflectorFactory.php`, `GenericLanguageInflectorFactory.php` | InflectorFactoryTest (3) |
 
-Not reproduced, and so not claimed:
-
-- Patterns `php_regex` does not translate: `Pattern::new()` and
-  `Patterns::new()` return `PcreError::Unsupported` (the built-in rules
-  all translate). PHP's warning for an invalid pattern.
-- `build()` after a reset without new rules returns PHP's
-  `ArgumentCountError` without PHP's file and line in the message.
-- `mb_strtolower()` uses Rust's Unicode tables, which may be a newer
-  Unicode version than PHP 8.4's.
-- `Ruleset`'s getters give the parts as trait objects, so test doubles
-  can stand in for PHPUnit's mocks.
+The differences from PHP, with their reasons and tests, are in
+[differences.md](differences.md).

@@ -1,0 +1,62 @@
+upstream file	upstream test	rust test	audit status	notes
+tests/CachedWordInflectorTest.php	CachedWordInflectorTest::testInflect	tests/cached_word_inflector_test.rs::testInflect	reviewed	mocks replaced by doubles that check the argument and count the calls
+tests/InflectorFactoryTest.php	InflectorFactoryTest::testCreateForLanguageThrowsInvalidArgumentExceptionForUnsupportedLanguage	tests/inflector_factory_test.rs::testCreateForLanguageThrowsInvalidArgumentExceptionForUnsupportedLanguage	reviewed	
+tests/InflectorFactoryTest.php	InflectorFactoryTest::testCreateForLanguageWithCustomLanguage	tests/inflector_factory_test.rs::testCreateForLanguageWithCustomLanguage	reviewed	
+tests/InflectorFactoryTest.php	InflectorFactoryTest::testCreateUsesEnglishByDefault	tests/inflector_factory_test.rs::testCreateUsesEnglishByDefault	reviewed	
+tests/InflectorFunctionalTest.php	InflectorFunctionalTest::testCamelize	tests/inflector_functional_test.rs::testCamelize	reviewed	provider rows recorded from PHP
+tests/InflectorFunctionalTest.php	InflectorFunctionalTest::testCapitalize	tests/inflector_functional_test.rs::testCapitalize	reviewed	
+tests/InflectorFunctionalTest.php	InflectorFunctionalTest::testCapitalizeWithCustomDelimiters	tests/inflector_functional_test.rs::testCapitalizeWithCustomDelimiters	reviewed	
+tests/InflectorFunctionalTest.php	InflectorFunctionalTest::testClassify	tests/inflector_functional_test.rs::testClassify	reviewed	provider rows recorded from PHP
+tests/InflectorFunctionalTest.php	InflectorFunctionalTest::testTableize	tests/inflector_functional_test.rs::testTableize	reviewed	provider rows recorded from PHP
+tests/InflectorTest.php	InflectorTest::testCamelize	tests/inflector_test.rs::testCamelize	reviewed	
+tests/InflectorTest.php	InflectorTest::testCapitalize	tests/inflector_test.rs::testCapitalize	reviewed	
+tests/InflectorTest.php	InflectorTest::testClassify	tests/inflector_test.rs::testClassify	reviewed	
+tests/InflectorTest.php	InflectorTest::testPluralize	tests/inflector_test.rs::testPluralize	reviewed	
+tests/InflectorTest.php	InflectorTest::testSeemsUtf8	tests/inflector_test.rs::testSeemsUtf8	reviewed	
+tests/InflectorTest.php	InflectorTest::testSingularize	tests/inflector_test.rs::testSingularize	reviewed	
+tests/InflectorTest.php	InflectorTest::testTableize	tests/inflector_test.rs::testTableize	reviewed	
+tests/InflectorTest.php	InflectorTest::testUnaccent	tests/inflector_test.rs::testUnaccent	reviewed	
+tests/InflectorTest.php	InflectorTest::testUrlize	tests/inflector_test.rs::testUrlize	reviewed	provider rows recorded from PHP
+tests/NoopWordInflectorTest.php	NoopWordInflectorTest::testInflect	tests/noop_word_inflector_test.rs::testInflect	reviewed	
+tests/Rules/English/EnglishFunctionalTest.php	EnglishFunctionalTest::testInflectingPlurals	tests/rules_english_functional_test.rs::testInflectingPlurals	reviewed	provider rows recorded from PHP
+tests/Rules/English/EnglishFunctionalTest.php	EnglishFunctionalTest::testInflectingSingulars	tests/rules_english_functional_test.rs::testInflectingSingulars	reviewed	provider rows recorded from PHP
+tests/Rules/English/EnglishFunctionalTest.php	EnglishFunctionalTest::testPluralsWhenPluralizedShouldBeUninflected	tests/rules_english_functional_test.rs::testPluralsWhenPluralizedShouldBeUninflected	reviewed	provider rows recorded from PHP
+tests/Rules/English/EnglishFunctionalTest.php	EnglishFunctionalTest::testSingularsWhenSingularizedShouldBeUninflected	tests/rules_english_functional_test.rs::testSingularsWhenSingularizedShouldBeUninflected	reviewed	provider rows recorded from PHP
+tests/Rules/Esperanto/EsperantoFunctionalTest.php	EsperantoFunctionalTest::testInflectingPlurals	tests/rules_esperanto_functional_test.rs::testInflectingPlurals	reviewed	provider rows recorded from PHP
+tests/Rules/Esperanto/EsperantoFunctionalTest.php	EsperantoFunctionalTest::testInflectingSingulars	tests/rules_esperanto_functional_test.rs::testInflectingSingulars	reviewed	provider rows recorded from PHP
+tests/Rules/French/FrenchFunctionalTest.php	FrenchFunctionalTest::testInflectingPlurals	tests/rules_french_functional_test.rs::testInflectingPlurals	reviewed	provider rows recorded from PHP
+tests/Rules/French/FrenchFunctionalTest.php	FrenchFunctionalTest::testInflectingSingulars	tests/rules_french_functional_test.rs::testInflectingSingulars	reviewed	provider rows recorded from PHP
+tests/Rules/Italian/ItalianFunctionalTest.php	ItalianFunctionalTest::testInflectingPlurals	tests/rules_italian_functional_test.rs::testInflectingPlurals	reviewed	provider rows recorded from PHP
+tests/Rules/Italian/ItalianFunctionalTest.php	ItalianFunctionalTest::testInflectingSingulars	tests/rules_italian_functional_test.rs::testInflectingSingulars	reviewed	provider rows recorded from PHP
+tests/Rules/NorwegianBokmal/NorwegianBokmalFunctionalTest.php	NorwegianBokmalFunctionalTest::testInflectingPlurals	tests/rules_norwegian_bokmal_functional_test.rs::testInflectingPlurals	reviewed	provider rows recorded from PHP
+tests/Rules/NorwegianBokmal/NorwegianBokmalFunctionalTest.php	NorwegianBokmalFunctionalTest::testInflectingSingulars	tests/rules_norwegian_bokmal_functional_test.rs::testInflectingSingulars	reviewed	provider rows recorded from PHP
+tests/Rules/PatternTest.php	PatternTest::testGetPattern	tests/rules_pattern_test.rs::testGetPattern	reviewed	
+tests/Rules/PatternTest.php	PatternTest::testGetRegex	tests/rules_pattern_test.rs::testGetRegex	reviewed	
+tests/Rules/PatternTest.php	PatternTest::testMatches	tests/rules_pattern_test.rs::testMatches	reviewed	
+tests/Rules/PatternTest.php	PatternTest::testPatternWithExplicitRegex	tests/rules_pattern_test.rs::testPatternWithExplicitRegex	reviewed	
+tests/Rules/PatternsTest.php	PatternsTest::testMatches	tests/rules_patterns_test.rs::testMatches	reviewed	
+tests/Rules/Portuguese/PortugueseFunctionalTest.php	PortugueseFunctionalTest::testInflectingPlurals	tests/rules_portuguese_functional_test.rs::testInflectingPlurals	reviewed	provider rows recorded from PHP
+tests/Rules/Portuguese/PortugueseFunctionalTest.php	PortugueseFunctionalTest::testInflectingSingulars	tests/rules_portuguese_functional_test.rs::testInflectingSingulars	reviewed	provider rows recorded from PHP
+tests/Rules/RulesetTest.php	RulesetTest::testGetIrregular	tests/rules_ruleset_test.rs::testGetIrregular	reviewed	mocks replaced by doubles that check the argument and count the calls
+tests/Rules/RulesetTest.php	RulesetTest::testGetRegular	tests/rules_ruleset_test.rs::testGetRegular	reviewed	mocks replaced by doubles that check the argument and count the calls
+tests/Rules/RulesetTest.php	RulesetTest::testGetUninflected	tests/rules_ruleset_test.rs::testGetUninflected	reviewed	mocks replaced by doubles that check the argument and count the calls
+tests/Rules/Spanish/SpanishFunctionalTest.php	SpanishFunctionalTest::testInflectingPlurals	tests/rules_spanish_functional_test.rs::testInflectingPlurals	reviewed	provider rows recorded from PHP
+tests/Rules/Spanish/SpanishFunctionalTest.php	SpanishFunctionalTest::testInflectingSingulars	tests/rules_spanish_functional_test.rs::testInflectingSingulars	reviewed	provider rows recorded from PHP
+tests/Rules/SubstitutionTest.php	SubstitutionTest::testGetFrom	tests/rules_substitution_test.rs::testGetFrom	reviewed	
+tests/Rules/SubstitutionTest.php	SubstitutionTest::testGetTo	tests/rules_substitution_test.rs::testGetTo	reviewed	
+tests/Rules/SubstitutionsTest.php	SubstitutionsTest::testGetFlippedSubstitutions	tests/rules_substitutions_test.rs::testGetFlippedSubstitutions	reviewed	
+tests/Rules/SubstitutionsTest.php	SubstitutionsTest::testInflect	tests/rules_substitutions_test.rs::testInflect	reviewed	
+tests/Rules/TransformationTest.php	TransformationTest::testGetPattern	tests/rules_transformation_test.rs::testGetPattern	reviewed	
+tests/Rules/TransformationTest.php	TransformationTest::testGetReplacement	tests/rules_transformation_test.rs::testGetReplacement	reviewed	
+tests/Rules/TransformationTest.php	TransformationTest::testInflect	tests/rules_transformation_test.rs::testInflect	reviewed	
+tests/Rules/TransformationsTest.php	TransformationsTest::testInflect	tests/rules_transformations_test.rs::testInflect	reviewed	
+tests/Rules/Turkish/TurkishFunctionalTest.php	TurkishFunctionalTest::testInflectingPlurals	tests/rules_turkish_functional_test.rs::testInflectingPlurals	reviewed	provider rows recorded from PHP
+tests/Rules/Turkish/TurkishFunctionalTest.php	TurkishFunctionalTest::testInflectingSingulars	tests/rules_turkish_functional_test.rs::testInflectingSingulars	reviewed	provider rows recorded from PHP
+tests/Rules/WordTest.php	WordTest::testGetWord	tests/rules_word_test.rs::testGetWord	reviewed	
+tests/RulesetInflectorTest.php	RulesetInflectorTest::testInflectIrregularContinuesIfFirstRulesetReturnsOriginalValue	tests/ruleset_inflector_test.rs::testInflectIrregularContinuesIfFirstRulesetReturnsOriginalValue	reviewed	mocks replaced by doubles that check the argument and count the calls
+tests/RulesetInflectorTest.php	RulesetInflectorTest::testInflectIrregularUsesFirstMatch	tests/ruleset_inflector_test.rs::testInflectIrregularUsesFirstMatch	reviewed	mocks replaced by doubles that check the argument and count the calls
+tests/RulesetInflectorTest.php	RulesetInflectorTest::testInflectRegularContinuesIfFirstRulesetReturnsOriginalValue	tests/ruleset_inflector_test.rs::testInflectRegularContinuesIfFirstRulesetReturnsOriginalValue	reviewed	mocks replaced by doubles that check the argument and count the calls
+tests/RulesetInflectorTest.php	RulesetInflectorTest::testInflectRegularUsesFirstMatch	tests/ruleset_inflector_test.rs::testInflectRegularUsesFirstMatch	reviewed	mocks replaced by doubles that check the argument and count the calls
+tests/RulesetInflectorTest.php	RulesetInflectorTest::testInflectReturnsOriginalValueOnNoMatches	tests/ruleset_inflector_test.rs::testInflectReturnsOriginalValueOnNoMatches	reviewed	mocks replaced by doubles that check the argument and count the calls
+tests/RulesetInflectorTest.php	RulesetInflectorTest::testInflectUninflectedSkipsOnFirstMatch	tests/ruleset_inflector_test.rs::testInflectUninflectedSkipsOnFirstMatch	reviewed	mocks replaced by doubles that check the argument and count the calls
+tests/RulesetInflectorTest.php	RulesetInflectorTest::testIrregularIsInflectedEvenIfLaterRulesetIgnores	tests/ruleset_inflector_test.rs::testIrregularIsInflectedEvenIfLaterRulesetIgnores	reviewed	mocks replaced by doubles that check the argument and count the calls

@@ -11,6 +11,30 @@ pub fn strtolower(s: &[u8]) -> Vec<u8> {
     s.to_ascii_lowercase()
 }
 
+/// Whether `byte` is in PHP's character list `list`, where `a..e` is a range:
+/// a byte, two dots and a byte that is not lower. Every other byte, also a
+/// dot of an incomplete or decreasing range, stands for itself (PHP warns
+/// about such a range; this port does not).
+fn in_character_list(list: &[u8], byte: u8) -> bool {
+    let mut rest = list;
+    while let [first, tail @ ..] = rest {
+        if let [b'.', b'.', last, after @ ..] = tail
+            && last >= first
+        {
+            if (*first..=*last).contains(&byte) {
+                return true;
+            }
+            rest = after;
+        } else {
+            if *first == byte {
+                return true;
+            }
+            rest = tail;
+        }
+    }
+    false
+}
+
 /// `ucwords($s, $delimiters)`: the first byte and every byte after a
 /// delimiter made ASCII upper case.
 pub fn ucwords(s: &[u8], delimiters: &[u8]) -> Vec<u8> {
@@ -20,7 +44,7 @@ pub fn ucwords(s: &[u8], delimiters: &[u8]) -> Vec<u8> {
         if after_delimiter {
             byte.make_ascii_uppercase();
         }
-        after_delimiter = delimiters.contains(byte);
+        after_delimiter = in_character_list(delimiters, *byte);
     }
     out
 }

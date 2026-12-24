@@ -284,7 +284,8 @@ impl Inflector {
     /// Takes a string and capitalizes all of the words, like PHP's built-in
     /// ucwords function. This extends that behavior, however, by allowing the
     /// word delimiters to be configured, rather than only separating on
-    /// whitespace; `None` takes [`CAPITALIZE_DELIMITERS`].
+    /// whitespace; `None` takes [`CAPITALIZE_DELIMITERS`]. `a..e` in
+    /// `delimiters` is a range, as in PHP.
     #[expect(
         clippy::unused_self,
         reason = "PHP's instance method: callers keep calling it on the inflector"
