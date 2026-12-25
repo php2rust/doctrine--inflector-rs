@@ -20,11 +20,25 @@ impl Uninflected {
 
     fn get_default() -> Result<Vec<Pattern>, PcreError> {
         Ok(vec![
-            Pattern::new("tórax")?,
-            Pattern::new("tênis")?,
-            Pattern::new("ônibus")?,
-            Pattern::new("lápis")?,
+            Pattern::new("atlas")?,
+            Pattern::new("bate-papo")?,
+            Pattern::new("cais")?,
             Pattern::new("fênix")?,
+            Pattern::new("guarda-chuva")?,
+            Pattern::new("guarda-roupa")?,
+            Pattern::new("lápis")?,
+            Pattern::new("oásis")?,
+            Pattern::new("ônibus")?,
+            Pattern::new("ônus")?,
+            Pattern::new("pára-brisa")?,
+            Pattern::new("pára-choque")?,
+            Pattern::new("pires")?,
+            Pattern::new("porta-malas")?,
+            Pattern::new("porta-voz")?,
+            Pattern::new("sem-terra")?,
+            Pattern::new("tênis")?,
+            Pattern::new("tórax")?,
+            Pattern::new("vírus")?,
         ])
     }
 }

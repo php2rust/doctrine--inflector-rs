@@ -1,6 +1,6 @@
 # Doctrine Inflector
 
-A port of `doctrine/inflector` 2.1.0 (`6d6c9627`).
+A port of `doctrine/inflector` 2.1.1 (`46351b68`).
 MIT; Doctrine source and tests copyright the Doctrine Project. Unofficial,
 not affiliated with or endorsed by Doctrine.
 
@@ -22,8 +22,8 @@ assert_eq!(PhpString::from("chevaux"), french.pluralize(b"cheval"));
 |---|---|---|
 | Rules: `Word`, `Pattern` (`/p/i` unless it starts with `/`), `Patterns` (`/^(?:p1\|p2)$/i` of the raw patterns), `Substitution`, `Substitutions` (keyed by word, later wins in place; lower-case lookup; first letter upper-cased again; `getFlippedSubstitutions()`), `Transformation` (`preg_replace()`, `""` for PHP's `null`), `Transformations` (first matching pattern), `Ruleset` | `Rules/*.php` | PatternTest, PatternsTest, RulesetTest, SubstitutionTest, SubstitutionsTest, TransformationTest, TransformationsTest, WordTest (17) |
 | `RulesetInflector` (uninflected, then irregular, then regular, ruleset by ruleset), `CachedWordInflector`, `NoopWordInflector` | `RulesetInflector.php`, `CachedWordInflector.php`, `NoopWordInflector.php`, `WordInflector.php` | RulesetInflectorTest (7), CachedWordInflectorTest, NoopWordInflectorTest |
-| The eight languages' rules, irregular words and uninflected patterns | `Rules/<Language>/*.php` | the language FunctionalTests (18); 2,712 words singularized and pluralized in each language, recorded from PHP 8.4.27 (`tests/data/inflector.json`, oracle/recorders/inflector.php, `tests/vectors.rs`) |
-| `Inflector`: `tableize()` (with PHP's `RuntimeException` for invalid UTF-8), `classify()`, `camelize()`, `capitalize()`, `seemsUtf8()`, `unaccent()` (UTF-8 table or ISO-8859-1), `urlize()`, `singularize()`, `pluralize()`; PHP's `mb_strtolower()`, `ucwords()`, `strtr()` and `str_replace()` on bytes | `Inflector.php` | InflectorTest (9), InflectorFunctionalTest (5); 1,358 recorded strings through each method |
+| The eight languages' rules, irregular words and uninflected patterns | `Rules/<Language>/*.php` | the language FunctionalTests (18); 2,719 words singularized and pluralized in each language, recorded from PHP 8.4.27 (`tests/data/inflector.json`, oracle/recorders/inflector.php, `tests/vectors.rs`) |
+| `Inflector`: `tableize()` (with PHP's `RuntimeException` for invalid UTF-8), `classify()`, `camelize()`, `capitalize()`, `seemsUtf8()`, `unaccent()` (UTF-8 table or ISO-8859-1), `urlize()`, `singularize()`, `pluralize()`; PHP's `mb_strtolower()`, `ucwords()`, `strtr()` and `str_replace()` on bytes | `Inflector.php` | InflectorTest (10), InflectorFunctionalTest (5); 1,361 recorded strings through each method |
 | `InflectorFactory::create()`, `createForLanguage()` and its `InvalidArgumentException`, `Language`, `LanguageInflectorFactory`, `GenericLanguageInflectorFactory` (`withSingularRules()`, `withPluralRules()`, `build()`) | `InflectorFactory.php`, `Language.php`, `LanguageInflectorFactory.php`, `GenericLanguageInflectorFactory.php` | InflectorFactoryTest (3) |
 
 The differences from PHP, with their reasons and tests, are in

@@ -76,7 +76,7 @@ impl Inflectible {
             Substitution::new(Word::new("chão"), Word::new("chãos")),
             Substitution::new(Word::new("charlatão"), Word::new("charlatães")),
             Substitution::new(Word::new("cidadão"), Word::new("cidadãos")),
-            Substitution::new(Word::new("consul"), Word::new("consules")),
+            Substitution::new(Word::new("cônsul"), Word::new("cônsules")),
             Substitution::new(Word::new("cristão"), Word::new("cristãos")),
             Substitution::new(Word::new("difícil"), Word::new("difíceis")),
             Substitution::new(Word::new("email"), Word::new("emails")),
@@ -90,6 +90,7 @@ impl Inflectible {
             Substitution::new(Word::new("liquens"), Word::new("liquen")),
             Substitution::new(Word::new("mal"), Word::new("males")),
             Substitution::new(Word::new("mão"), Word::new("mãos")),
+            Substitution::new(Word::new("mês"), Word::new("meses")),
             Substitution::new(Word::new("orfão"), Word::new("orfãos")),
             Substitution::new(Word::new("país"), Word::new("países")),
             Substitution::new(Word::new("pai"), Word::new("pais")),
@@ -99,6 +100,7 @@ impl Inflectible {
             Substitution::new(Word::new("sacristão"), Word::new("sacristães")),
             Substitution::new(Word::new("sotão"), Word::new("sotãos")),
             Substitution::new(Word::new("tabelião"), Word::new("tabeliães")),
+            Substitution::new(Word::new("útil"), Word::new("úteis")),
         ]
     }
 }

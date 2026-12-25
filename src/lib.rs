@@ -1,4 +1,4 @@
-//! Port of doctrine/inflector 2.1.0: singular and plural forms in eight
+//! Port of doctrine/inflector 2.1.1: singular and plural forms in eight
 //! languages, and table, class, camel-case and URL forms of words. See
 //! README.md for the contract.
 //!

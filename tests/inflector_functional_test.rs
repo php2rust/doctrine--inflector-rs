@@ -1,4 +1,4 @@
-//! InflectorFunctionalTest.php at doctrine/inflector 6d6c96277ea252fc1304627204c3d5e6e15faa3b.
+//! InflectorFunctionalTest.php at doctrine/inflector 46351b6812b7b6d52b82c3efa5dfb786a198ec88.
 //! Names and assertions are PHPUnit's; the provider rows are recorded by running upstream's providers.
 //!
 //! Upstream: doctrine/inflector tests/InflectorFunctionalTest.php
