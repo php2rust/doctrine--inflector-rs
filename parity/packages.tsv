@@ -3,4 +3,4 @@
 # dependency); it is not fetched here.
 # Checked out at upstream/<package> by scripts/fetch-upstream.sh.
 # package	version	reference	repository
-doctrine/inflector	2.1.0	6d6c96277ea252fc1304627204c3d5e6e15faa3b	https://github.com/doctrine/inflector.git
+doctrine/inflector	2.1.1	46351b6812b7b6d52b82c3efa5dfb786a198ec88	https://github.com/doctrine/inflector.git

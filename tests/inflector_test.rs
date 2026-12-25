@@ -1,4 +1,4 @@
-//! InflectorTest.php at doctrine/inflector 6d6c96277ea252fc1304627204c3d5e6e15faa3b.
+//! InflectorTest.php at doctrine/inflector 46351b6812b7b6d52b82c3efa5dfb786a198ec88.
 //! Names and assertions are PHPUnit's; the mocks are `MockWordInflector`s.
 //!
 //! Upstream: doctrine/inflector tests/InflectorTest.php
@@ -92,6 +92,18 @@ fn testUnaccent() {
     let t = TestCase::set_up();
     assert_eq!("telefono", s(t.inflector.unaccent("teléfono".as_bytes())));
     assert_eq!("telephone", s(t.inflector.unaccent(b"telephone")));
+}
+
+#[test]
+fn testUnaccentCyrillicDiaeresisCharacters() {
+    let t = TestCase::set_up();
+    for (expected, string) in [
+        ("ЕеІі", "ЁёЇї"),
+        ("Ежик і іжак", "Ёжик і їжак"),
+        ("EЕжик, cafe і іжак", "ÉЁжик, café і їжак"),
+    ] {
+        assert_eq!(expected, s(t.inflector.unaccent(string.as_bytes())));
+    }
 }
 
 #[test]

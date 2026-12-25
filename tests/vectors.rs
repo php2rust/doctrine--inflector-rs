@@ -40,7 +40,7 @@ fn words_inflect_as_php() {
         .iter()
         .map(hex)
         .collect();
-    assert_eq!(2712, words.len());
+    assert_eq!(2719, words.len());
     for (name, language) in LANGUAGES {
         let inflector = InflectorFactory::create_for_language(language)
             .unwrap()
@@ -86,7 +86,7 @@ fn hex_of(bytes: &[u8]) -> String {
 fn strings_as_php() {
     let inflector = InflectorFactory::create().unwrap().build().unwrap();
     let strings = data()["strings"].as_array().unwrap();
-    assert_eq!(1358, strings.len());
+    assert_eq!(1361, strings.len());
     for case in strings {
         let s = hex(&case["input"]);
         let input = format!("{:?}", text(&s));
