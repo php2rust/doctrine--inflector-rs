@@ -15,8 +15,8 @@ pub fn compile(regex: &[u8]) -> Result<Option<Pcre>, PcreError> {
 
 /// `Doctrine\Inflector\Rules\Pattern`.
 ///
-/// `new()` compiles the regex at once and fails only for one `php_regex`
-/// does not translate.
+/// `new()` compiles the regex at once and fails only for a pattern
+/// that the regular expressions of php2rs-compatibility-tools do not support.
 #[allow(clippy::struct_field_names, reason = "upstream's property names")]
 #[derive(Debug, Clone)]
 pub struct Pattern {

@@ -15,7 +15,8 @@ pub enum InflectorError {
     /// What PHP throws (`InvalidArgumentException`, `RuntimeException`,
     /// `ArgumentCountError`), with PHP's message.
     Thrown(Thrown),
-    /// A pattern PHP accepts and `php_regex` does not translate.
+    /// A pattern that PHP accepts and the regular expressions of
+    /// php2rs-compatibility-tools do not support.
     Unsupported(PcreError),
 }
 
