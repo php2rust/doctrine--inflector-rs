@@ -4,7 +4,41 @@
 
 _php2rust is an independent project. It is not affiliated with, or endorsed by, the authors of the original PHP software._
 
-# doctrine--inflector-rs
+# php2rs-doctrine-inflector
+
+An unofficial Rust port of
+[doctrine/inflector](https://github.com/doctrine/inflector) 2.1.1: singular
+and plural forms in eight languages, and table, class, camel-case and URL
+forms of words.
+
+[Documentation](https://docs.rs/php2rs-doctrine-inflector) ·
+[Source](https://github.com/php2rust/doctrine--inflector-rs) ·
+[Original PHP package](https://github.com/doctrine/inflector)
+
+```toml
+[dependencies]
+php2rs-doctrine-inflector = "0.1.0"
+php2rs-compatibility-tools = "0.1.0"
+```
+
+```rust
+use php2rs_compatibility_tools::value::PhpString;
+use php2rs_doctrine_inflector::{InflectorFactory, Language};
+
+let inflector = InflectorFactory::create()?.build()?;
+assert_eq!(inflector.tableize(b"ModelName")?, PhpString::from("model_name"));
+assert_eq!(inflector.classify(b"model_name"), PhpString::from("ModelName"));
+assert_eq!(inflector.pluralize(b"person"), PhpString::from("people"));
+
+let french = InflectorFactory::create_for_language(Language::FRENCH)?.build()?;
+assert_eq!(french.pluralize(b"cheval"), PhpString::from("chevaux"));
+```
+
+- [What is ported, with an example](docs/port.md)
+- [The differences from PHP](docs/differences.md)
+
+Not affiliated with or endorsed by the Doctrine Project. See LICENSE and
+LICENSE-UPSTREAM for the MIT licenses and copyright notices.
 
 ## Purpose
 
@@ -20,10 +54,6 @@ packages.** They provide building blocks for converting applications to Rust;
 they are not intended to be installed in an existing PHP application as
 package substitutes. Supported behavior is limited to each project's
 documented scope.
-
-An unofficial partial Rust port of [doctrine/inflector](https://github.com/doctrine/inflector). The upstream revision and current scope are recorded in `parity/packages.tsv` and the [port notes](docs/port.md).
-
-Not affiliated with or endorsed by the Doctrine Project. See LICENSE and LICENSE-UPSTREAM for the MIT licenses and copyright notices.
 
 ## Checks
 

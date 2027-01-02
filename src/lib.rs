@@ -1,6 +1,25 @@
-//! Port of doctrine/inflector 2.1.1: singular and plural forms in eight
-//! languages, and table, class, camel-case and URL forms of words. See
-//! README.md for the contract.
+//! An unofficial Rust port of
+//! [doctrine/inflector](https://github.com/doctrine/inflector) 2.1.1: singular
+//! and plural forms in eight languages, and table, class, camel-case and URL
+//! forms of words.
+//!
+//! ```
+//! use php2rs_compatibility_tools::value::PhpString;
+//! use php2rs_doctrine_inflector::{InflectorFactory, Language};
+//!
+//! let inflector = InflectorFactory::create()?.build()?;
+//! assert_eq!(inflector.tableize(b"ModelName")?, PhpString::from("model_name"));
+//! assert_eq!(inflector.classify(b"model_name"), PhpString::from("ModelName"));
+//! assert_eq!(inflector.pluralize(b"person"), PhpString::from("people"));
+//!
+//! let french = InflectorFactory::create_for_language(Language::FRENCH)?.build()?;
+//! assert_eq!(french.pluralize(b"cheval"), PhpString::from("chevaux"));
+//! # Ok::<(), Box<dyn std::error::Error>>(())
+//! ```
+//!
+//! The [list of differences from PHP][differences] is in the repository.
+//!
+//! [differences]: https://github.com/php2rust/doctrine--inflector-rs/blob/main/docs/differences.md
 //!
 //! Doctrine source copyright (c) Doctrine Project; distributed under MIT.
 //!
